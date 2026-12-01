@@ -1,0 +1,72 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Household Survey System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>HSS</h2>
+                <p>Household Survey System</p>
+            </div>
+
+            <nav class="sidebar-navigation">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Households</a>
+                <a href="#" class="nav-link">Assignments</a>
+                <a href="#" class="nav-link">Interviews</a>
+                <a href="#" class="nav-link">Reports</a>
+            </nav>
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- Top navigation -->
+            <header class="topbar">
+                <div>
+                    <h3>Household Survey Operations</h3>
+                </div>
+
+                <div class="user-profile">
+                    <span>{{ request.user.username }}</span>
+                    <span>{{ request.user.get_role_display }}</span>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Logout</button>
+                    </form>
+                </div>
+            </header>
+
+
+            <!-- Page content -->
+            <section class="content-area">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+#auth_views imports Django's built-in authentication views.
+from django.contrib.auth import views as auth_views
+from accounts import views
 urlpatterns = [
     path('admin/', admin.site.urls),
+    #login and logout views are mapped to their respective URLs. login handles user authentication, while logout handles user sign-out.
+    #name='login' and name='logout' give these URLs names that we can reference elsewhere in the application.
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    #dashboard view is mapped to the root URL. This is the main page users see after logging in.
+    path('', views.dashboard, name='dashboard'),
 ]

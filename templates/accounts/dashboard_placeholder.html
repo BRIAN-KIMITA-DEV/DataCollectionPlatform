@@ -1,0 +1,19 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ dashboard_title }} | Household Survey System
+{% endblock %}
+
+{% block content %}
+
+    <h1>{{ dashboard_title }}</h1>
+
+    <p>Welcome, {{ request.user.first_name|default:request.user.username }}!</p>
+
+    <p>
+        Welcome to the Household Survey Operations
+        and Data Quality Management System.
+    </p>
+
+{% endblock %}

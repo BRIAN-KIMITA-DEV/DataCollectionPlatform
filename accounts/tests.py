@@ -1,5 +1,3 @@
-
-
 from django.test import SimpleTestCase
 from types import SimpleNamespace
 
@@ -49,16 +47,13 @@ class RolePermissionTests(SimpleTestCase):
                 authenticated=False
             )
         )
-
-    def check_permission(self, permission_role, user_role,
-                         authenticated=True):
-
-        request = SimpleNamespace(
-            user=SimpleNamespace(
-                is_authenticated=authenticated,
-                role=user_role
-            )
-        )
+#check_permission: helper method to simulate a request with a specific user role and authentication status, and check if the permission is granted.
+#permission_role: identifies the permission class being tested.
+#user_role: identifies the role assigned to the simulated user.
+#authenticated=True: assumes the user is logged in unless we specify otherwise.
+    def check_permission(self, permission_role, user_role, authenticated=True):
+#SimpleNamespace helps us create a simple object that behaves like the part of a request we need.
+        request = SimpleNamespace(user=SimpleNamespace(is_authenticated=authenticated, role=user_role ))
 
         return self.permissions[permission_role].has_permission(
             request, None

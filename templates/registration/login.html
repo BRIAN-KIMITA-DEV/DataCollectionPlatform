@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Household Survey System | Login</title>
+</head>
+<body>
+
+    <h2>Household Survey System</h2>
+    <h3>Sign in to your account</h3>
+
+    {% if form.errors %}
+        <p>Invalid username or password. Please try again.</p>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div>
+            <label for="id_username">Username</label>
+            {{ form.username }}
+        </div>
+
+        <div>
+            <label for="id_password">Password</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>
