@@ -7,13 +7,113 @@
 
 {% block content %}
 
-    <h1>{{ dashboard_title }}</h1>
+    
+<div class="dashboard-header">
+    <div>
+        <h1>{{ dashboard_title }}</h1>
+        <p>
+            Welcome, {{ request.user.first_name|default:request.user.username }}!
+        </p>
+    </div>
+</div>
 
-    <p>Welcome, {{ request.user.first_name|default:request.user.username }}!</p>
-
+<div class="dashboard-introduction">
     <p>
         Welcome to the Household Survey Operations
         and Data Quality Management System.
     </p>
+
+    <p>
+        Use your dashboard to manage and monitor
+        your assigned survey activities.
+    </p>
+</div>
+
+
+<div class="dashboard-cards">
+
+    {% if request.user.role == 'ADMIN' %}
+
+        <div class="dashboard-card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Survey Managers</h3>
+            <p>{{ total_managers }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Enumerators</h3>
+            <p>{{ total_enumerators }}</p>
+        </div>
+        <div class="dashboard-card">
+           <h3>Field Supervisors</h3>
+           <p>{{ total_supervisors }}</p>
+        </div>
+
+    {% elif request.user.role == 'MANAGER' %}
+
+        
+     <div class="dashboard-card">
+       <h3>Total Field Supervisors</h3>
+       <p>{{ total_supervisors }}</p>
+    </div>
+
+    <div class="dashboard-card">
+       <h3>Total Enumerators</h3>
+       <p>{{ total_enumerators }}</p>
+    </div>
+
+    <div class="dashboard-card">
+      <h3>Survey Operations</h3>
+      <p>Not Started</p>
+    </div>
+
+
+    {% elif request.user.role == 'SUPERVISOR' %}
+
+        
+    <div class="dashboard-card">
+       <h3>Total Enumerators</h3>
+       <p>{{ total_enumerators }}</p>
+    </div>
+
+    <div class="dashboard-card">
+         <h3>Assigned Households</h3>
+         <p>0</p>
+    </div>
+
+    <div class="dashboard-card">
+         <h3>Pending Reviews</h3>
+         <p>0</p>
+    </div>
+
+
+    {% elif request.user.role == 'ENUMERATOR' %}
+
+        
+     <div class="dashboard-card">
+       <h3>My Assigned Households</h3>
+        <p>{{ assigned_households }}</p>
+    </div>
+
+    <div class="dashboard-card">
+         <h3>Completed Interviews</h3>
+         <p>{{ completed_interviews }}</p>
+    </div>
+
+    <div class="dashboard-card">
+       <h3>Pending Interviews</h3>
+       <p>{{ pending_interviews }}</p>
+    </div>
+
+
+    {% endif %}
+
+</div>
+
+
 
 {% endblock %}

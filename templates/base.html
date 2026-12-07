@@ -23,13 +23,45 @@
                 <p>Household Survey System</p>
             </div>
 
-            <nav class="sidebar-navigation">
-                <a href="#" class="nav-link active">Dashboard</a>
-                <a href="#" class="nav-link">Households</a>
-                <a href="#" class="nav-link">Assignments</a>
-                <a href="#" class="nav-link">Interviews</a>
-                <a href="#" class="nav-link">Reports</a>
-            </nav>
+          
+<nav class="sidebar-navigation">
+
+    <a href="{% url 'dashboard' %}" class="nav-link active">
+        Dashboard
+    </a>
+
+    {% if request.user.role == 'ADMIN' %}
+
+        <a href="#" class="nav-link">User Management</a>
+        <a href="#" class="nav-link">Locations</a>
+        <a href="#" class="nav-link">Households</a>
+        <a href="#" class="nav-link">Assignments</a>
+        <a href="#" class="nav-link">Interviews</a>
+        <a href="#" class="nav-link">Reports</a>
+
+    {% elif request.user.role == 'MANAGER' %}
+
+        <a href="#" class="nav-link">Locations</a>
+        <a href="#" class="nav-link">Households</a>
+        <a href="#" class="nav-link">Assignments</a>
+        <a href="#" class="nav-link">Interviews</a>
+        <a href="#" class="nav-link">Reports</a>
+
+    {% elif request.user.role == 'SUPERVISOR' %}
+
+        <a href="#" class="nav-link">Assigned Households</a>
+        <a href="#" class="nav-link">Enumerator Assignments</a>
+        <a href="#" class="nav-link">Interview Reviews</a>
+
+    {% elif request.user.role == 'ENUMERATOR' %}
+
+        <a href="#" class="nav-link">My Assigned Households</a>
+        <a href="#" class="nav-link">My Interviews</a>
+
+    {% endif %}
+
+</nav>
+
         </aside>
 
 
