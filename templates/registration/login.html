@@ -1,35 +1,134 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Household Survey System | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DataCollection Platform | Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
+
 <body>
 
-    <h2>Household Survey System</h2>
-    <h3>Sign in to your account</h3>
+    <main class="login-container">
 
-    {% if form.errors %}
-        <p>Invalid username or password. Please try again.</p>
-    {% endif %}
+        <!-- Left Section -->
+        <section class="welcome-section">
 
-    <form method="POST">
+            <div class="brand">
+                <div class="brand-icon">DC</div>
 
-        {% csrf_token %}
+                <div>
+                    <h2>DataCollection</h2>
+                    <p>Household Survey Platform</p>
+                </div>
+            </div>
 
-        <div>
-            <label for="id_username">Username</label>
-            {{ form.username }}
-        </div>
+            <div class="welcome-content">
+                <span class="welcome-label">
+                    HOUSEHOLD SURVEY MANAGEMENT
+                </span>
 
-        <div>
-            <label for="id_password">Password</label>
-            {{ form.password }}
-        </div>
+                <h1>
+                    Better data.<br>
+                    Better decisions.
+                </h1>
 
-        <button type="submit">Login</button>
-    </form>
+                <p>
+                    A central platform for managing household surveys,
+                    field assignments and data quality across
+                    Mukurweini Sub-County.
+                </p>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Role-based access
+                    </div>
+
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Survey management
+                    </div>
+
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Data quality and accountability
+                    </div>
+                </div>
+            </div>
+
+            <p class="welcome-footer">
+                Household Survey Operations and Data Quality
+                Management System
+            </p>
+
+        </section>
+
+
+        <!-- Right Section -->
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+                    <div class="login-icon">DC</div>
+
+                    <h2>Welcome back</h2>
+
+                    <p>Sign in to access your survey workspace.</p>
+                </div>
+
+
+                {% if form.errors %}
+                    <div class="error-message">
+                        Invalid username or password.
+                        Please try again.
+                    </div>
+                {% endif %}
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <div class="form-group">
+                        <label for="id_username">Username</label>
+
+                        {{ form.username }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_password">Password</label>
+
+                        {{ form.password }}
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Sign in securely
+                    </button>
+
+                </form>
+
+                <div class="login-notice">
+                    <span>🔒</span>
+                    Authorized personnel only
+                </div>
+
+            </div>
+
+            <footer class="form-footer">
+                DataCollection Platform
+            </footer>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
