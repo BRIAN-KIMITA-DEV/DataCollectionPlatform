@@ -19,10 +19,13 @@ class SubCountyAdmin(admin.ModelAdmin):
 
 @admin.register(Ward)
 class WardAdmin(admin.ModelAdmin):
-#list_display: Specifies the columns displayed in Django admin.
-    list_display = ('name', 'code', 'sub_county')
 
-#list_filter: Adds filters to make records easier to manage.
-    list_filter = ('sub_county',)
-#search_fields: Allows you to search geographical records.
-    search_fields = ('name', 'code', 'sub_county__name')
+    list_display = ('name', 'code', 'sub_county', 'get_county')
+
+    list_filter = ('sub_county__county', 'sub_county')
+
+    search_fields = ('name', 'code', 'sub_county__name', 'sub_county__county__name')
+#get_county() retrieves the county associated with a ward through its sub-county.
+    @admin.display(description='County')
+    def get_county(self, obj):
+        return obj.sub_county.county
