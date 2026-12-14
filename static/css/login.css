@@ -23,7 +23,16 @@ body {
 .welcome-section {
     flex: 1;
     width: 50%;
-    background: linear-gradient(135deg, #153b5b, #23658a);
+    background:
+    linear-gradient(
+        rgba(10, 35, 70, 0.8),
+        rgba(10, 35, 70, 0.8)
+    ),
+    url("../images/Household-mukurweini.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: white;
     padding: 45px 7%;
     display: flex;

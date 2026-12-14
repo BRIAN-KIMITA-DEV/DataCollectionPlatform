@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 #auth_views imports Django's built-in authentication views.
 from django.contrib.auth import views as auth_views
 from accounts import views
@@ -27,4 +27,5 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     #dashboard view is mapped to the root URL. This is the main page users see after logging in.
     path('', views.dashboard, name='dashboard'),
+    path('households/', include('households.urls')),
 ]

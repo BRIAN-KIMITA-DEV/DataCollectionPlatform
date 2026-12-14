@@ -1,0 +1,191 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="household-page">
+
+    <!-- Page Header -->
+    <div class="household-header">
+        <div>
+            <h2>Household Management</h2>
+            <p>Manage and monitor households registered in the survey.</p>
+        </div>
+
+        <a href="{% url 'households:register' %}" class="register-btn">
+            <span>+</span> Register Household
+        </a>
+    </div>
+    
+<!-- Analytics Overview Banner -->
+<div class="analytics-banner">
+    <div class="analytics-banner-content">
+        <span class="analytics-label">SURVEY OPERATIONS</span>
+        <h2>Household Survey Overview</h2>
+        <p>
+            Monitor registered households and keep track of household
+            records across Mukurwe-ini Sub-County.
+        </p>
+        <div class="analytics-location">
+            <span>⌖</span>
+            Mukurwe-ini, Nyeri County
+        </div>
+    </div>
+
+    <div class="analytics-decoration">
+        <div class="analytics-circle circle-one"></div>
+        <div class="analytics-circle circle-two"></div>
+        <div class="analytics-circle circle-three"></div>
+        <div class="analytics-symbol">⌂</div>
+    </div>
+</div>
+
+    <!-- Summary Section -->
+    <div class="household-summary">
+        <div class="summary-card">
+            <div class="summary-icon blue">⌂</div>
+            <div>
+                <p>Registered Households</p>
+                <h3>{{ page_obj.paginator.count }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">✓</div>
+            <div>
+                <p>Current Page</p>
+                <h3>{{ page_obj.number }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon purple">▤</div>
+            <div>
+                <p>Total Pages</p>
+                <h3>{{ page_obj.paginator.num_pages }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Household Records -->
+    <div class="household-records">
+
+        <div class="records-header">
+            <div>
+                <h3>Registered Households</h3>
+                <p>Browse and search household records.</p>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <form method="GET" class="household-search">
+            <div class="search-input">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search household number, head or village..."
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <button type="submit">Search</button>
+            <a href="{% url 'households:list' %}" class="clear-btn">Clear</a>
+        </form>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="household-table">
+                <thead>
+                    <tr>
+                        <th>HOUSEHOLD</th>
+                        <th>HOUSEHOLD HEAD</th>
+                        <th>WARD</th>
+                        <th>VILLAGE</th>
+                        <th>SOURCE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for household in page_obj %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'households:detail' household.pk %}"
+                               class="household-number">
+                                {{ household.household_number }}
+                            </a>
+                        </td>
+
+                        <td>
+                            <div class="head-name">
+                                {{ household.household_head_name }}
+                            </div>
+                        </td>
+
+                        <td>{{ household.ward.name }}</td>
+                        <td>{{ household.village }}</td>
+
+                        <td>
+                            <span class="source-badge">
+                                {{ household.get_registration_source_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if household.is_active %}
+                                <span class="status-badge active">
+                                    <span></span> Active
+                                </span>
+                            {% else %}
+                                <span class="status-badge inactive">
+                                    <span></span> Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div>⌕</div>
+                            <strong>No households found</strong>
+                            <p>Try another search or register a new household.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+
+            <p>
+                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }} households
+            </p>
+
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1&search={{ search_query|urlencode }}">First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query|urlencode }}">Previous</a>
+                {% endif %}
+
+                <span class="current-page">
+                    {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}&search={{ search_query|urlencode }}">Next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search_query|urlencode }}">Last</a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

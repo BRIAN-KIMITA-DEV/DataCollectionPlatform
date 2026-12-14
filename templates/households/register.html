@@ -1,0 +1,171 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="household-register-page">
+
+    <!-- Page Heading -->
+    <div class="register-page-heading">
+        <div>
+            <span class="register-eyebrow">HOUSEHOLD MANAGEMENT</span>
+            <h2>Register New Household</h2>
+            <p>Add a household to the Mukurwe-ini household survey register.</p>
+        </div>
+
+        <a href="{% url 'households:list' %}" class="register-back-link">
+            ← Back to Households
+        </a>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="register-welcome-banner">
+        <div>
+            <span>NEW HOUSEHOLD RECORD</span>
+            <h3>Household Registration</h3>
+            <p>
+                Complete the form below with accurate household,
+                location and contact information.
+            </p>
+        </div>
+
+        <div class="register-banner-icon">⌂</div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="registration-form-card">
+
+        <div class="registration-card-heading">
+            <div>
+                <h3>Household Information</h3>
+                <p>Fields marked with * are required.</p>
+            </div>
+            <span class="form-step-label">REGISTRATION FORM</span>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Basic Information -->
+            <div class="form-section-heading">
+                <div class="form-section-icon basic-icon">01</div>
+                <div>
+                    <h4>Basic Information</h4>
+                    <p>Identify the household and its head.</p>
+                </div>
+            </div>
+
+            <div class="registration-fields-grid">
+
+                <div class="registration-field">
+                    <label for="{{ form.household_number.id_for_label }}">
+                        Household Number <span>*</span>
+                    </label>
+                    {{ form.household_number }}
+                    {% for error in form.household_number.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="registration-field">
+                    <label for="{{ form.household_head_name.id_for_label }}">
+                        Household Head Name <span>*</span>
+                    </label>
+                    {{ form.household_head_name }}
+                    {% for error in form.household_head_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <!-- Location Information -->
+            <div class="form-section-heading">
+                <div class="form-section-icon location-form-icon">02</div>
+                <div>
+                    <h4>Location Information</h4>
+                    <p>Specify where the household is located.</p>
+                </div>
+            </div>
+
+            <div class="registration-fields-grid">
+
+                <div class="registration-field">
+                    <label for="{{ form.ward.id_for_label }}">
+                        Ward <span>*</span>
+                    </label>
+                    {{ form.ward }}
+                    {% for error in form.ward.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="registration-field">
+                    <label for="{{ form.village.id_for_label }}">
+                        Village <span>*</span>
+                    </label>
+                    {{ form.village }}
+                    {% for error in form.village.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="registration-field full-width">
+                    <label for="{{ form.physical_address.id_for_label }}">
+                        Physical Address
+                    </label>
+                    {{ form.physical_address }}
+                    {% for error in form.physical_address.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <!-- Contact Information -->
+            <div class="form-section-heading">
+                <div class="form-section-icon contact-form-icon">03</div>
+                <div>
+                    <h4>Contact Information</h4>
+                    <p>Provide household contact details.</p>
+                </div>
+            </div>
+
+            <div class="registration-fields-grid">
+
+                <div class="registration-field">
+                    <label for="{{ form.phone_number.id_for_label }}">
+                        Phone Number
+                    </label>
+                    {{ form.phone_number }}
+                    {% for error in form.phone_number.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="registration-form-actions">
+                <a href="{% url 'households:list' %}" class="cancel-registration-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-registration-btn">
+                    <span>+</span> Register Household
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

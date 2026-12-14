@@ -1,0 +1,161 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="household-detail-page">
+
+    <!-- Page Header -->
+    <div class="detail-page-header">
+        <div>
+            <a href="{% url 'households:list' %}" class="detail-back-link">
+                ← Back to Households
+            </a>
+            <h2>Household Profile</h2>
+            <p>View household information and registration records.</p>
+        </div>
+    </div>
+
+    <!-- Household Identity Banner -->
+    <div class="detail-identity-banner">
+
+        <div class="identity-main">
+            <div class="identity-avatar">
+                {{ household.household_head_name|first|upper }}
+            </div>
+
+            <div class="identity-information">
+                <span class="identity-label">HOUSEHOLD RECORD</span>
+                <h2>{{ household.household_head_name }}</h2>
+                <p>{{ household.household_number }}</p>
+            </div>
+        </div>
+
+        <div class="identity-status">
+            {% if household.is_active %}
+                <span class="status-badge active">
+                    <span></span> Active Household
+                </span>
+            {% else %}
+                <span class="status-badge inactive">
+                    <span></span> Inactive Household
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Detail Cards -->
+    <div class="detail-cards-grid">
+
+        <!-- Location Information -->
+        <div class="detail-card">
+            <div class="detail-card-heading">
+                <div class="detail-card-icon location-icon">⌖</div>
+                <div>
+                    <h3>Location Information</h3>
+                    <p>Household geographical details</p>
+                </div>
+            </div>
+
+            <div class="detail-information-list">
+                <div class="detail-information-item">
+                    <span>County</span>
+                    <strong>{{ household.ward.sub_county.county.name }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Sub-County</span>
+                    <strong>{{ household.ward.sub_county.name }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Ward</span>
+                    <strong>{{ household.ward.name }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Village</span>
+                    <strong>{{ household.village }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Physical Address</span>
+                    <strong>{{ household.physical_address|default:"Not provided" }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="detail-card">
+            <div class="detail-card-heading">
+                <div class="detail-card-icon contact-icon">☎</div>
+                <div>
+                    <h3>Contact Information</h3>
+                    <p>Household contact details</p>
+                </div>
+            </div>
+
+            <div class="detail-information-list">
+                <div class="detail-information-item">
+                    <span>Household Head</span>
+                    <strong>{{ household.household_head_name }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Phone Number</span>
+                    <strong>{{ household.phone_number|default:"Not provided" }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Information -->
+        <div class="detail-card">
+            <div class="detail-card-heading">
+                <div class="detail-card-icon registration-icon">▤</div>
+                <div>
+                    <h3>Registration Information</h3>
+                    <p>Household registration records</p>
+                </div>
+            </div>
+
+            <div class="detail-information-list">
+                <div class="detail-information-item">
+                    <span>Household Number</span>
+                    <strong>{{ household.household_number }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Registration Source</span>
+                    <strong>{{ household.get_registration_source_display }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Registered By</span>
+                    <strong>{{ household.created_by }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Registration Date</span>
+                    <strong>{{ household.created_at|date:"d M Y, H:i" }}</strong>
+                </div>
+
+                <div class="detail-information-item">
+                    <span>Last Updated</span>
+                    <strong>{{ household.updated_at|date:"d M Y, H:i" }}</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="detail-footer">
+        <a href="{% url 'households:list' %}" class="detail-return-btn">
+            ← Return to Household List
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
