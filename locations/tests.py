@@ -47,6 +47,6 @@ class LocationModelTests(TestCase):
             with transaction.atomic():
                 Ward.objects.create(
                     sub_county=self.sub_county,
-                    name="Another Ward",
+                    name="Gikondi",
                     code="MUK-W01"
                 )
